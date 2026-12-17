@@ -1,0 +1,8 @@
+.vs/
+*.user
+*.suo
+*.tmp
+*.bak
+*.pdb
+Thumbs.db
+Desktop.ini

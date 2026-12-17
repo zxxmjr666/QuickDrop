@@ -51,6 +51,10 @@ namespace QuickDrop
             Tasks = new ObservableCollection<TransferTaskItem>();
             SharedFiles = new ObservableCollection<SharedFileEntry>();
 
+            Peers.CollectionChanged += (s, e) => { UpdateEmptyStates(); UpdateTargetBanner(); };
+            Tasks.CollectionChanged += (s, e) => UpdateEmptyStates();
+            SharedFiles.CollectionChanged += (s, e) => UpdateEmptyStates();
+
             _engine = new TransferEngine(
                 _instanceId,
                 () => _config.DeviceName,
@@ -318,6 +322,7 @@ namespace QuickDrop
                 HorizontalContentAlignment = HorizontalAlignment.Stretch,
                 ItemTemplate = (DataTemplate)Resources["PeerItemTemplate"]
             };
+            ScrollViewer.SetHorizontalScrollBarVisibility(_peerListBox, ScrollBarVisibility.Disabled);
             _peerListBox.SelectionChanged += (s, e) => UpdateTargetBanner();
             peersListContainer.Children.Add(_peerListBox);
 
@@ -426,6 +431,7 @@ namespace QuickDrop
                 HorizontalContentAlignment = HorizontalAlignment.Stretch,
                 ItemTemplate = (DataTemplate)Resources["SharedFileTemplate"]
             };
+            ScrollViewer.SetHorizontalScrollBarVisibility(sharedListBox, ScrollBarVisibility.Disabled);
             sharedListBox.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnSharedItemButtonClick));
             sharedListContainer.Children.Add(sharedListBox);
 
@@ -607,6 +613,7 @@ namespace QuickDrop
                 HorizontalContentAlignment = HorizontalAlignment.Stretch,
                 ItemTemplate = (DataTemplate)Resources["TaskItemTemplate"]
             };
+            ScrollViewer.SetHorizontalScrollBarVisibility(taskListBox, ScrollBarVisibility.Disabled);
             ScrollViewer.SetCanContentScroll(taskListBox, false); // Smooth pixel scrolling
             taskListBox.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnTaskItemButtonClick));
             taskListContainer.Children.Add(taskListBox);

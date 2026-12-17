@@ -1,19 +1,21 @@
 # ⚡ QuickDrop (快传)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/)
-[![Size](https://img.shields.io/badge/Binary%20Size-~124%20KB-success)]()
-[![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Native%20WPF)-blueviolet)]()
-[![License](https://img.shields.io/badge/License-MIT-green)]()
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6)
+[![Binary Size](https://img.shields.io/badge/Binary%20Size-~124%20KB-success)](./QuickDrop.exe)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Native%20WPF)-blueviolet)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
 
 **QuickDrop (快传)** is an ultra-lightweight (~124 KB), zero-dependency, single-file native Windows desktop app for high-speed LAN file, folder, and clipboard transfers—complete with automatic peer discovery, offline QR code generation, and a built-in web portal for browser-based transfers.
 
 **快传 QuickDrop** 是一款仅 **~124 KB**、零外部依赖、免安装单文件的原生 Windows 局域网高速互传桌面应用。支持局域网设备自动发现、多文件与整文件夹满速流式直传、双向剪贴板文字同步、离线二维码扫码以及内置网页快传端。
 
+![QuickDrop Screenshot](assets/screenshot.png)
+
 ---
 
 ## ✨ Key Features | 核心特性
 
-- **🪶 Single-File & Zero Install (单文件绿色免安装)**  
+- **📦 Single-File & Zero Install (单文件绿色免安装)**  
   Compiled into a single `~124 KB` native WPF executable (`QuickDrop.exe`) using the built-in Windows `.NET Framework 4.x` runtime. No extra DLLs, no installer, and no Administrator rights required to launch.
 - **🚀 Gigabit+ Streaming Engine (满速流式传输，不限大小)**  
   Powered by raw `TcpClient`/`TcpListener` HTTP/1.1 streaming with a `1 MB` sequential I/O buffer and `TCP_NODELAY`. Transfers multi-gigabyte files and deeply nested folders with minimal memory footprint (`< 30 MB` RAM) while bypassing system HTTP proxies.
@@ -33,9 +35,9 @@
 ## 🚀 Quick Start | 快速上手
 
 ### 1. Launch | 启动软件
-Double-click **`QuickDrop.exe`** on your Windows 10/11 PC. Default received files are saved to `Downloads\QuickDrop` (customizable in the UI).
+Download and double-click **`QuickDrop.exe`** on your Windows 10/11 PC (from [Releases](https://github.com/zxxmjr666/QuickDrop/releases) or the repo root). Received files default to `Downloads\QuickDrop` (customizable in the UI).
 
-双击运行 **`QuickDrop.exe`** 即可启动，无需安装。接收的文件默认保存在 `Downloads\QuickDrop`（可在界面一键打开或更改目录）。
+下载并双击运行 **`QuickDrop.exe`** 即可启动，无需安装。接收的文件默认保存在 `Downloads\QuickDrop`（可在界面一键打开或更改目录）。
 
 ### 2. Connect Two Computers | 连接第二台设备
 - **Desktop ↔ Desktop (推荐：双桌面端互传)**  
@@ -56,17 +58,23 @@ If Windows classifies your Wi-Fi as a *Public Network* and blocks inbound LAN di
 
 ```text
 QuickDrop/
-├── build.ps1                 # Zero-SDK PowerShell build script (generates icon + compiles .exe)
-├── QuickDrop.exe             # Standalone compiled native Windows executable (~124 KB)
-└── src/
-    ├── Program.cs            # Entry point & High-DPI initialization
-    ├── MainWindow.cs         # Modern WPF desktop UI, drag-and-drop & dialogs
-    ├── TransferEngine.cs     # 1 MB buffered raw TCP/HTTP streaming server & client
-    ├── LanDiscovery.cs       # Multi-NIC UDP subnet broadcast & multicast peer discovery
-    ├── WebPortalHtml.cs      # Embedded responsive HTML5/JS web transfer portal
-    ├── QrCodeGenerator.cs    # Pure C# ISO/IEC 18004 QR code vector encoder
-    ├── FolderPicker.cs       # Modern Windows COM IFileOpenDialog folder picker
-    └── Models.cs             # View models, NIC scoring & persistent configuration
+├── assets/
+│   └── screenshot.png     # Desktop UI preview screenshot
+├── src/
+│   ├── Program.cs         # Entry point & High-DPI initialization
+│   ├── MainWindow.cs      # Modern WPF UI, drag-and-drop & dialogs
+│   ├── TransferEngine.cs  # 1 MB buffered raw TCP/HTTP streaming engine
+│   ├── LanDiscovery.cs    # Multi-NIC UDP broadcast & multicast discovery
+│   ├── WebPortalHtml.cs   # Embedded responsive HTML5/JS web portal
+│   ├── QrCodeGenerator.cs # Pure C# ISO/IEC 18004 vector QR encoder
+│   ├── FolderPicker.cs    # Windows COM IFileOpenDialog folder picker
+│   └── Models.cs          # View models, NIC scoring & config persistence
+├── .gitignore             # Git ignore rules
+├── app.ico                # Multi-size application icon (32px & 256px)
+├── build.ps1              # Zero-SDK PowerShell build script
+├── LICENSE                # GNU GPL-3.0 license
+├── QuickDrop.exe          # Standalone compiled Windows app (~124 KB)
+└── README.md              # Bilingual documentation
 ```
 
 ---
@@ -98,4 +106,4 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## 📄 License
 
-Released under the [MIT License](https://opensource.org/licenses/MIT).
+Released under the [GNU General Public License v3.0 (GPL-3.0)](./LICENSE).
